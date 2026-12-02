@@ -1,0 +1,20 @@
+{
+  "train": {
+    "n": 374914,
+    "fraud": 4800,
+    "legitimate": 370114,
+    "prevalence": 0.012802936140021445
+  },
+  "validation": {
+    "n": 86498,
+    "fraud": 960,
+    "legitimate": 85538,
+    "prevalence": 0.011098522509190963
+  },
+  "test": {
+    "n": 133231,
+    "fraud": 1440,
+    "legitimate": 131791,
+    "prevalence": 0.010808295366693938
+  }
+}

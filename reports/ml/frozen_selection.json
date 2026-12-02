@@ -1,0 +1,209 @@
+{
+  "seed": 42,
+  "partitions": {
+    "train": [
+      0,
+      119
+    ],
+    "validation": [
+      120,
+      143
+    ],
+    "test": [
+      144,
+      179
+    ]
+  },
+  "family": "forest",
+  "parameters": {
+    "max_depth": 20,
+    "min_samples_leaf": 5,
+    "max_features": 0.7,
+    "class_weight": null
+  },
+  "boosting_rounds": 120,
+  "selected_configuration": "E4",
+  "selected_columns": [
+    "amount",
+    "category",
+    "age",
+    "gender",
+    "customer_prior_tx_count",
+    "merchant_prior_tx_count",
+    "customer_merchant_prior_tx_count",
+    "customer_prior_mean_amount",
+    "customer_prior_std_amount",
+    "amount_to_customer_prior_mean",
+    "amount_customer_prior_zscore",
+    "customer_count_last_5",
+    "customer_spend_last_5",
+    "customer_count_last_20",
+    "customer_spend_last_20",
+    "customer_steps_since_previous",
+    "pair_steps_since_previous",
+    "merchant_prior_mean_amount",
+    "customer",
+    "merchant"
+  ],
+  "selected_threshold": 0.5277786058389146,
+  "best_non_id_configuration": "E3",
+  "thresholds": {
+    "E1": 0.47288896515612217,
+    "E2": 0.4306315530442471,
+    "E3": 0.5858349949342596,
+    "E4": 0.5277786058389146,
+    "E5": 0.32674977282306616,
+    "logistic_E3": 0.2760589889400808,
+    "lightgbm_E3": 0.5958066294310137,
+    "dummy": 0.012802936140021445
+  },
+  "comparators": [
+    "E1",
+    "E2",
+    "E3",
+    "E4",
+    "E5",
+    "logistic_E3",
+    "lightgbm_E3",
+    "dummy"
+  ],
+  "search": {
+    "logistic": [
+      {
+        "C": 0.1,
+        "class_weight": null
+      },
+      {
+        "C": 0.1,
+        "class_weight": "balanced"
+      },
+      {
+        "C": 1.0,
+        "class_weight": null
+      },
+      {
+        "C": 1.0,
+        "class_weight": "balanced"
+      },
+      {
+        "C": 10.0,
+        "class_weight": null
+      },
+      {
+        "C": 10.0,
+        "class_weight": "balanced"
+      }
+    ],
+    "forest": [
+      {
+        "max_depth": 12,
+        "min_samples_leaf": 10,
+        "max_features": "sqrt",
+        "class_weight": null
+      },
+      {
+        "max_depth": 12,
+        "min_samples_leaf": 10,
+        "max_features": "sqrt",
+        "class_weight": "balanced_subsample"
+      },
+      {
+        "max_depth": 20,
+        "min_samples_leaf": 5,
+        "max_features": 0.7,
+        "class_weight": null
+      },
+      {
+        "max_depth": 20,
+        "min_samples_leaf": 5,
+        "max_features": 0.7,
+        "class_weight": "balanced_subsample"
+      },
+      {
+        "max_depth": null,
+        "min_samples_leaf": 20,
+        "max_features": 0.7,
+        "class_weight": null
+      },
+      {
+        "max_depth": null,
+        "min_samples_leaf": 20,
+        "max_features": 0.7,
+        "class_weight": "balanced_subsample"
+      }
+    ],
+    "lightgbm": [
+      {
+        "learning_rate": 0.05,
+        "num_leaves": 15,
+        "min_child_samples": 40,
+        "reg_lambda": 2.0,
+        "reg_alpha": 0.1,
+        "class_weight": null
+      },
+      {
+        "learning_rate": 0.05,
+        "num_leaves": 15,
+        "min_child_samples": 40,
+        "reg_lambda": 2.0,
+        "reg_alpha": 0.1,
+        "class_weight": "balanced"
+      },
+      {
+        "learning_rate": 0.05,
+        "num_leaves": 31,
+        "min_child_samples": 80,
+        "reg_lambda": 5.0,
+        "reg_alpha": 0.1,
+        "class_weight": null
+      },
+      {
+        "learning_rate": 0.05,
+        "num_leaves": 31,
+        "min_child_samples": 80,
+        "reg_lambda": 5.0,
+        "reg_alpha": 0.1,
+        "class_weight": "balanced"
+      },
+      {
+        "learning_rate": 0.1,
+        "num_leaves": 31,
+        "min_child_samples": 40,
+        "reg_lambda": 2.0,
+        "reg_alpha": 0.1,
+        "class_weight": null
+      },
+      {
+        "learning_rate": 0.1,
+        "num_leaves": 31,
+        "min_child_samples": 40,
+        "reg_lambda": 2.0,
+        "reg_alpha": 0.1,
+        "class_weight": "balanced"
+      }
+    ]
+  },
+  "history_policy": "All earlier observed steps, excluding same step and labels; windows [t-w,t)",
+  "refit_policy": "No train+validation refit; retain training-only fitted models",
+  "selection": "Family/E1-E5 by validation AP; thresholds by validation F1, highest threshold breaks ties",
+  "raw_sha256": {
+    "bs140513_032310.csv": "e37006f76d993bfaec3a02d717b4f0bdc1ebfa5d36449e91fb7c07e225278377",
+    "bsNET140513_032310.csv": "4c4d0eb4183d217c6a3ed77d601ff948fddadc9a9bcfa46798361fd0e6146b3b"
+  },
+  "versions": {
+    "numpy": "2.5.4",
+    "pandas": "3.1.0",
+    "scikit-learn": "1.9.1",
+    "lightgbm": "4.7.0",
+    "shap": "0.54.1"
+  },
+  "implementation_sha256": {
+    "explanation.py": "4e216b4c25f7447a180c36a654490254fd4004b99d2cc590f758a24014baeb79",
+    "experiment.py": "75ce98297077a03d924adb7d9bcf4cc23da693b0762e1ff255b7fb9cc4b93931",
+    "__init__.py": "b87ae5580a07db2d7479ca7e9c2b88a466f88eff91a7a117fb4aca55fb673a2c",
+    "features.py": "967b17f27d8e6ab60a3c0fa548fc6019bf504244846b0bc1daca441268a4add9",
+    "evaluation.py": "7c8c70594abfe179322e2c3535204aac860abf08f14b57666fa6e97fe7551f3e",
+    "modeling.py": "7b4634a4ec4aff1528f1bf234fbaef3dcca2bd1998f357b7e9424a2801b0bd8d",
+    "data.py": "5e75663430e1bf4a17a0a44d854396a18234a1d991d5f846001121823d170109"
+  }
+}

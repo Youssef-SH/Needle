@@ -1,0 +1,4 @@
+,customer_prior_tx_count,merchant_prior_tx_count,customer_merchant_prior_tx_count,customer_prior_mean_amount,customer_prior_std_amount,amount_to_customer_prior_mean,amount_customer_prior_zscore,customer_count_last_5,customer_spend_last_5,customer_count_last_20,customer_spend_last_20,customer_steps_since_previous,pair_steps_since_previous,merchant_prior_mean_amount
+test,0.0,0.0,0.0,0.0,7.505760671315235e-06,0.0,7.505760671315235e-06,0.0,0.0,0.0,0.0,0.0,0.04433652828545909,0.0
+train,0.0,0.0,0.0,0.011093210709656081,0.022453149255562608,0.011093210709656081,0.022453149255562608,0.0,0.0,0.0,0.0,0.011093210709656081,0.09785710856356392,0.0065481683799484686
+validation,0.0,0.0,0.0,1.156096094707392e-05,2.312192189414784e-05,1.156096094707392e-05,2.312192189414784e-05,0.0,0.0,0.0,0.0,1.156096094707392e-05,0.05321510323938126,0.0
